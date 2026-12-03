@@ -10,11 +10,10 @@ resource "aws_instance" "server" {
   }
   user_data = <<-EOF
               #!/bin/bash
-                sudo yum update -y
+                sudo apt update -y
                 apt install -y apache2
                 systemctl start apache2
                 systemctl enable apache2
-                mkdir /var/www/html/terraform
-                echo "<h1>Welcome to Terraform Server and Apache2</h1>" > /var/www/html/terraform/index.html
+                echo "<h1>Welcome to Terraform Server and Apache2</h1>" > /var/www/html/index.html
               EOF
 }
